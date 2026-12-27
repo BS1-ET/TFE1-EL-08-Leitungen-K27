@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Leitungen auslegen</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 4 · TFE 1</small><h1>Zwei Leitungen, zwei Angebote – Variantenvergleich</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Zuleitung zur Wallbox und Leitung am DC/DC-Wandler auslegen, Varianten vergleichen und eine begründete Empfehlung abgeben. Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Zwei Angebote</h2><ul><li><a target="_blank" rel="noopener" href="pdf/710_EL_Leitsituation-Leitungen_27.pdf">Leitsituation</a></li><li><a target="_blank" rel="noopener" href="pdf/778_EL_Empfehlung-Entscheidungsmatrix_27.pdf">Vorlage Entscheidungsmatrix</a></li><li><a target="_blank" rel="noopener" href="pdf/790_EL_Hilfekarten_27.pdf">Hilfekarten</a></li></ul></div>
+<div class="st" id="w32"><div class="nr">1</div><div class="tag">Woche 32</div><h2>Zuleitung zur Wallbox</h2><ul><li><a target="_blank" rel="noopener" href="pdf/720_EL_Infoblatt-Strombelastbarkeit_27.pdf">Infoblatt Strombelastbarkeit</a></li><li><a target="_blank" rel="noopener" href="pdf/721_EL_Arbeitsblatt-Wallbox-Zuleitung_27.pdf">Arbeitsblatt Zuleitung</a></li></ul><p><button onclick="starte('t32')">Test starten</button></p><span class="badge" id="b_t32">noch nicht bestanden</span></div>
+<div class="st" id="w33"><div class="nr">2</div><div class="tag">Woche 33</div><h2>Leitungen im Fahrzeug</h2><ul><li><a target="_blank" rel="noopener" href="pdf/730_EL_Infoblatt-Leitungen-Fahrzeug_27.pdf">Infoblatt Fahrzeugleitungen</a></li><li><a target="_blank" rel="noopener" href="pdf/731_EL_Arbeitsblatt-Wandlerleitung_27.pdf">Arbeitsblatt Wandlerleitung</a></li></ul><p><button onclick="starte('t33')">Test starten</button></p><span class="badge" id="b_t33">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w33" onchange="stempel('w33')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="si"><div class="nr">★</div><div class="tag">Woche 33</div><h2>Empfehlung und Reflexion</h2><ul><li><a target="_blank" rel="noopener" href="pdf/791_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Teamarbeit</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#feedback">Feedback</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p><label class="stempel"><input type="checkbox" id="c_si" onchange="stempel('si')"> Empfehlung abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 4 · Leitungen auslegen · zu LS EL 8</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-08-leitungen-k27_", TESTS={"t32": {"titel": "Test 1 – Belastbarkeit", "fragen": [{"k": "IA3", "t": "Tabellenwert 40 A, Häufung 0,70, Temperatur 0,94. I_Z in A? (1 Nachkommastelle)", "num": 26.3, "tol": 0.1, "u": "A", "e": "40 · 0,70 · 0,94 = 26,3 A."}, {"k": "IA1", "t": "Welche Reihenfolge stimmt?", "o": ["I_N ≤ I_B ≤ I_Z", "I_B ≤ I_N ≤ I_Z", "I_Z ≤ I_N ≤ I_B"], "r": [1], "e": "Last, Schutzorgan, Leitung."}, {"k": "IA3", "t": "Drehstrom 20 A, 40 m, 6 mm², cos φ = 1, γ = 56. Spannungsfall in V? (2 Nachkommastellen)", "num": 4.12, "tol": 0.02, "u": "V", "e": "√3 · 20 · 40 / (56 · 6) = 4,12 V."}, {"k": "IA2", "t": "Was senkt die Belastbarkeit einer Leitung?", "o": ["freie Verlegung in Luft", "Häufung mit anderen belasteten Leitungen", "größerer Querschnitt"], "r": [1], "e": "Die Leitungen heizen sich gegenseitig auf."}], "gate": true}, "t33": {"titel": "Test 2 – Fahrzeugleitungen", "fragen": [{"k": "IA3", "t": "50 A, zusammen 2,4 m, höchstens 0,2 V, ρ = 0,0178. Mindestquerschnitt in mm²? (1 Nachkommastelle)", "num": 10.7, "tol": 0.1, "u": "mm²", "e": "50 · 0,0178 · 2,4 / 0,2 = 10,7 mm², also 16 mm²."}, {"k": "IA3", "t": "Der Strom verdoppelt sich. Die Verluste in der Leitung …", "o": ["verdoppeln sich", "vervierfachen sich", "bleiben gleich"], "r": [1], "e": "P = I² · R."}, {"k": "IC2", "t": "Spannungsfall verlangt 10 mm², die Belastbarkeit 16 mm². Richtig ist:", "o": ["10 mm²", "16 mm²", "der Mittelwert"], "r": [1], "e": "Beide Bedingungen müssen erfüllt sein."}, {"k": "IC3", "t": "Warum nutzen manche Serienfahrzeuge 800 V statt 400 V?", "o": ["bei gleicher Leistung halber Strom, dadurch weniger Verluste", "weil Batterien dann leichter altern", "wegen der Beleuchtung"], "r": [0], "e": "Bei gleicher Leitung sinken die Verluste auf ein Viertel."}], "gate": true}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "w32", "lock": null, "test": "t32"}, {"id": "w33", "lock": null, "test": "t33"}, {"id": "si", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
